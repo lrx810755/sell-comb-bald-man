@@ -1,21 +1,22 @@
-"""make.fun entry: Sell a Comb to a Bald Man in One Line.
+"""Sell a Comb to a Bald Man in One Line — a one-line sales pitch.
 
-Writes the entry line to entry.txt.
+The program writes the entry line to entry.txt with no trailing newline.
 """
 
 import os
 from pathlib import Path
 
-# The one-line sales pitch: 135 characters, within the 1-199 character limit.
-# Verified run: entry.txt is exactly 137 bytes, no trailing newline.
-LINE = 'Premium sunscreen, just $9.99 — SPF 50, reef-safe, vampire-tested. One bottle lasts a lifetime, provided you never actually go outside.'
+ENTRY = "Premium sunscreen, just $9.99 — SPF 50, reef-safe, vampire-tested. One bottle lasts a lifetime, provided you never actually go outside."
+# 135 characters, 137 bytes in UTF-8; the brief allows 1-199.
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+def write_entry() -> Path:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
