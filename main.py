@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 # The one-line sales pitch: 135 characters, within the 1-199 character limit.
+# Verified run: entry.txt is exactly 137 bytes, no trailing newline.
 LINE = 'Premium sunscreen, just $9.99 — SPF 50, reef-safe, vampire-tested. One bottle lasts a lifetime, provided you never actually go outside.'
 
 
